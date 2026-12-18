@@ -1,0 +1,13 @@
+# Compiled C++ files
+*.exe
+*.out
+careercompass
+
+# Generated report
+career_report.txt
+
+# IDE/editor files
+.vscode/
+.idea/
+*.user
+*.suo

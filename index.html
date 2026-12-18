@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCompass | Student Career Recommendation</title>
+<style>
+:root{--navy:#172554;--blue:#3157c8;--pale:#eef3ff;--ink:#172033;--muted:#65718a;--line:#e3e8f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f8fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#3157c8);color:white;padding:28px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand span{color:#bcd0ff}
+header p{margin:7px 0 0;color:#e0e8ff;font-size:14px}.tag{border:1px solid #8da6f2;border-radius:30px;padding:8px 13px;font-size:12px}
+main{max-width:1050px;margin:32px auto;padding:0 18px}.intro{margin-bottom:22px}.intro h1{font-size:28px;margin:0 0 8px}.intro p{color:var(--muted);margin:0;line-height:1.5}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 8px 24px #1b2c5010}
+h2{font-size:18px;margin:0 0 18px}.field{margin-bottom:16px}label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #d6deec;border-radius:9px;font-size:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #c6d4ff;border-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.score-row{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:12px;margin:13px 0}.score-row label{margin:0}.score-row input{padding:8px}
+small,.hint{color:var(--muted);font-size:12px;line-height:1.5}
+button{border:0;background:var(--blue);color:white;padding:13px 18px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+button:hover{background:#2445a9}.result{background:var(--pale);border:1px solid #dce5ff;border-radius:12px;padding:18px;min-height:170px}
+.result h3{margin:0 0 8px;color:var(--navy)}.career{font-size:22px;font-weight:800;color:var(--blue);margin:8px 0}
+.steps{padding-left:19px;color:#46516a;font-size:13px;line-height:1.8}.footer{text-align:center;color:#8791a5;font-size:12px;padding:25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}header{padding:23px 5%}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">Career<span>Compass</span></div><p>Students Career Recommendation System</p></div>
+ <div class="tag">FRONTEND PROTOTYPE</div>
+</header>
+<main>
+ <section class="intro"><h1>Find a direction that fits you</h1><p>Enter your student profile, aptitude scores and interests to view a sample career recommendation.</p></section>
+ <div class="layout">
+  <section class="panel">
+   <h2>1. Student Profile</h2>
+   <div class="grid2">
+    <div class="field"><label for="studentName">Student name</label><input id="studentName" placeholder="Enter your name"></div>
+    <div class="field"><label for="department">Department / Class</label><input id="department" placeholder="e.g. Computer Science"></div>
+   </div>
+   <h2 style="margin-top:10px">2. Aptitude Scores</h2>
+   <p class="hint">Enter a score from 0 to 100 for each area.</p>
+   <div class="score-row"><label for="logical">Logical reasoning</label><input id="logical" type="number" min="0" max="100" value="70"></div>
+   <div class="score-row"><label for="math">Mathematical ability</label><input id="math" type="number" min="0" max="100" value="70"></div>
+   <div class="score-row"><label for="creative">Creative thinking</label><input id="creative" type="number" min="0" max="100" value="70"></div>
+   <div class="score-row"><label for="communication">Communication</label><input id="communication" type="number" min="0" max="100" value="70"></div>
+   <div class="field"><label for="interest">Area of interest</label>
+    <select id="interest"><option value="">Select your interest</option><option>Technology</option><option>Science</option><option>Design</option><option>Business</option><option>People and Society</option></select>
+   </div>
+   <button onclick="recommend()">Generate Career Recommendation</button>
+  </section>
+  <aside class="panel">
+   <h2>3. How to Use</h2>
+   <ol class="steps"><li>Enter your name and department.</li><li>Provide aptitude scores between 0 and 100.</li><li>Select your area of interest.</li><li>Click the recommendation button.</li><li>Review the suggested career area.</li></ol>
+   <h2 style="margin-top:25px">4. Recommendation Result</h2>
+   <div class="result" id="result" aria-live="polite"><h3>Your result will appear here</h3><p class="hint">Complete the profile and select an interest to see a sample recommendation.</p></div>
+   <p class="hint" style="margin-top:13px">Note: This is a demonstration prototype. The recommendation rules shown here are sample frontend logic and are not connected to the separate C++98 implementation.</p>
+  </aside>
+ </div>
+</main>
+<div class="footer">CareerCompass · Student Career Recommendation System · Prototype Demo</div>
+<script>
+function recommend(){
+ const name=document.getElementById('studentName').value.trim();
+ const interest=document.getElementById('interest').value;
+ const ids=['logical','math','creative','communication'];
+ const scores=ids.map(id=>Number(document.getElementById(id).value));
+ const result=document.getElementById('result');
+ if(!name||!interest){result.innerHTML='<h3>Almost there</h3><p>Please enter the student name and select an area of interest.</p>';return;}
+ if(scores.some(v=>!Number.isFinite(v)||v<0||v>100)){result.innerHTML='<h3>Check your scores</h3><p>All aptitude scores must be between 0 and 100.</p>';return;}
+ const careers={
+  'Technology':'Software Developer / IT Professional',
+  'Science':'Researcher / Science Professional',
+  'Design':'UI/UX Designer / Creative Professional',
+  'Business':'Business Analyst / Entrepreneur',
+  'People and Society':'Teacher / Social Science Professional'
+ };
+ const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+ result.innerHTML='<h3>Recommendation for '+escapeHtml(name)+'</h3><div class="career">'+careers[interest]+'</div><p>Selected interest: <b>'+escapeHtml(interest)+'</b></p><p>Average aptitude score: <b>'+avg+'/100</b></p><p class="hint">This is a sample suggestion based on the selected interest. It is intended for prototype demonstration, not a final career assessment.</p>';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
